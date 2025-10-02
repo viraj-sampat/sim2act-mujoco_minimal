@@ -1,0 +1,25 @@
+<mujoco model='tabletop'>
+  <compiler angle='degree' coordinate='local'/>
+  <option timestep='0.002'/>
+  <size nstack='10000'/>
+  <asset>
+    <texture name='texplane' type='2d' builtin='checker' width='512' height='512' rgb1='0.8 0.8 0.8' rgb2='0.9 0.9 0.9'/>
+    <material name='matplane' texture='texplane' texrepeat='4 4'/>
+  </asset>
+  <worldbody>
+    <light name='light0' pos='0 0 2' dir='0.061 0.157 -0.986' diffuse='0.729 1.021 1.143'/>
+    <camera name='main_cam' pos='-0.000 -0.349 0.547' quat='0.93440 0.35623 -0.00057 -0.00151' fovy='45'/>
+    <body name='table' pos='0 0 0'>
+      <geom type='plane' size='0.6 0.6 0.02' material='matplane'/>
+    </body>
+    <body name='obj_0' pos='0.0891 -0.0010 0.0255'>
+      <geom name='obj_0_geom' type='cylinder' size='0.0190 0.0255' rgba='1.000 0.100 0.100 1.000' quat='0.90576 0.00000 0.00000 -0.42379'/>
+    </body>
+    <body name='obj_1' pos='0.1340 -0.0423 0.0372'>
+      <geom name='obj_1_geom' type='sphere' size='0.0372' rgba='0.100 0.200 0.900 1.000'/>
+    </body>
+    <body name='obj_2' pos='-0.1128 0.0882 0.0219'>
+      <geom name='obj_2_geom' type='box' size='0.0219 0.0219 0.0219' rgba='0.900 0.100 0.900 1.000' quat='0.90674 0.00000 0.00000 0.42168'/>
+    </body>
+  </worldbody>
+</mujoco>

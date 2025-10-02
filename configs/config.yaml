@@ -1,0 +1,67 @@
+﻿# configs/config.yaml - Project-wide defaults
+seed: 42
+data:
+  n_images: 20000
+  image_size: 384
+  train_val_test: [0.7, 0.15, 0.15]
+  output_dir: "data"
+  max_objects: 6
+  min_objects: 2
+detector:
+  input_size: 384
+  epochs: 16
+  batch_size: 32
+  lr: 0.0003
+  weight_decay: 0.05
+  fp16: true
+  export_onnx: true
+  num_workers: 4
+  val_interval: 1
+  aug:
+    resize_mode: "letterbox"
+    crop_context_pad: 0.10
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.05
+    random_affine_deg: 10
+grounding:
+  clip_model: "ViT-B-32"
+  lora_rank: 8
+  lora_alpha: 16
+  lora_dropout: 0.0
+  epochs: 6
+  batch_size: 128
+  lr: 0.0001
+  weight_decay: 0.01
+  fusion_lambda: 0.5
+  crop_context_pad: 0.10
+  batch_crops: 64
+  num_workers: 4
+control:
+  rate_hz: 20
+  success_radius: 0.03
+  success_hold: 5
+  pid_kp: 2.0
+  pid_ki: 0.0
+  pid_kd: 0.5
+diffusion:
+  horizon: 8
+  action_dim: 4
+  width: 128
+  steps: 200000
+  lr: 0.0002
+  weight_decay: 0.01
+  batch_size: 64
+  sample_steps: 15
+  cfg_scale: 1.7
+  num_workers: 4
+tracking:
+  iou_threshold: 0.5
+  max_age: 5
+  velocity_beta: 0.8
+reports:
+  logs_dir: "experiments/logs"
+  checkpoints_dir: "experiments/checkpoints"
+  report_path: "experiments/report.json"

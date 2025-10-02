@@ -1,0 +1,22 @@
+<mujoco model='tabletop'>
+  <compiler angle='degree' coordinate='local'/>
+  <option timestep='0.002'/>
+  <size nstack='10000'/>
+  <asset>
+    <texture name='texplane' type='2d' builtin='checker' width='512' height='512' rgb1='0.8 0.8 0.8' rgb2='0.9 0.9 0.9'/>
+    <material name='matplane' texture='texplane' texrepeat='4 4'/>
+  </asset>
+  <worldbody>
+    <light name='light0' pos='0 0 2' dir='0.144 0.208 -0.967' diffuse='1.200 1.045 1.200'/>
+    <camera name='main_cam' pos='-0.009 -0.352 0.553' quat='0.93496 0.35473 -0.00086 -0.00227' fovy='45'/>
+    <body name='table' pos='0 0 0'>
+      <geom type='plane' size='0.6 0.6 0.02' material='matplane'/>
+    </body>
+    <body name='obj_0' pos='-0.0929 0.0835 0.0187'>
+      <geom name='obj_0_geom' type='box' size='0.0187 0.0187 0.0187' rgba='0.950 0.950 0.100 1.000' quat='0.99662 0.00000 0.00000 0.08212'/>
+    </body>
+    <body name='obj_1' pos='0.1103 -0.0176 0.0212'>
+      <geom name='obj_1_geom' type='sphere' size='0.0212' rgba='0.900 0.100 0.900 1.000'/>
+    </body>
+  </worldbody>
+</mujoco>
